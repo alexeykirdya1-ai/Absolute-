@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp">
+
+    <!-- Left side: Home button -->
+    <FrameLayout
+        android:id="@+id/home_button"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center_vertical"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/home_image_view"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            app:srcCompat="@drawable/ic_action_home"
+            app:tint="?attr/iconColor" />
+    </FrameLayout>
+
+    <!-- Center: Search Pill Bar -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/search_container"
+        android:layout_width="0dp"
+        android:layout_height="42dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_search_pill"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:descendantFocusability="beforeDescendants"
+        android:focusableInTouchMode="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Lock Icon (Left inside search pill) -->
+        <ImageView
+            android:id="@+id/search_ssl_status"
+            android:layout_width="32dp"
+            android:layout_height="match_parent"
+            android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@null"
+            android:padding="6dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_secured" />
+
+        <!-- Search / URL EditText -->
+        <com.absolute.browser.view.SearchView
+            android:id="@+id/search"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@null"
+            android:completionThreshold="1"
+            android:dropDownAnchor="@+id/toolbar_layout"
+            android:dropDownWidth="match_parent"
+            android:ellipsize="end"
+            android:gravity="start|center_vertical"
+            android:hint="@string/search_hint"
+            android:imeOptions="actionGo"
+            android:importantForAutofill="no"
+            android:includeFontPadding="false"
+            android:inputType="textUri"
+            android:maxLines="1"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:selectAllOnFocus="true"
+            android:singleLine="true"
+            android:textColor="?attr/autoCompleteTitleColor"
+            android:textColorHint="?attr/autoCompleteUrlColor"
+            android:textCursorDrawable="@null"
+            android:textSize="14.5sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/search_refresh"
+            app:layout_constraintStart_toEndOf="@+id/search_ssl_status"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_goneMarginStart="8dp" />
+
+        <!-- Refresh / Reload Icon (Right inside search pill) -->
+        <ImageView
+            android:id="@+id/search_refresh"
+            android:layout_width="32dp"
+            android:layout_height="match_parent"
+            android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@null"
+            android:padding="6dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_action_refresh"
+            app:tint="?attr/iconColor" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Right Controls: [+] [TabCount] [⋮] -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- [+] New Tab Button -->
+        <FrameLayout
+            android:id="@+id/new_tab_toolbar_button"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/new_tab_image_view"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/action_new_tab"
+                app:srcCompat="@drawable/ic_round_add"
+                app:tint="?attr/iconColor" />
+        </FrameLayout>
+
+        <!-- [20] Tabs Switcher Button -->
+        <FrameLayout
+            android:id="@+id/tab_button_toolbar"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true">
+
+            <com.absolute.browser.icon.TabCountView
+                android:id="@+id/tab_count_view"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                app:tabIconBorderRadius="3dp"
+                app:tabIconBorderWidth="3dp"
+                app:tabIconColor="?attr/iconColor"
+                app:tabIconTextSize="13dp" />
+        </FrameLayout>
+
+        <!-- Hidden download_button for synthetic view reference compatibility -->
+        <FrameLayout
+            android:id="@+id/download_button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <!-- [⋮] Overflow Menu Button -->
+        <FrameLayout
+            android:id="@+id/more_button"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/overflow_image_view"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                app:srcCompat="@drawable/ic_baseline_more_vert"
+                app:tint="?attr/iconColor" />
+        </FrameLayout>
+    </LinearLayout>
+
+</LinearLayout>

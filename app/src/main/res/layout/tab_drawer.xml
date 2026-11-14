@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/tabDrawerBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Chrome Top Header Bar -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="8dp">
+
+        <!-- New Tab Button (+) -->
+        <FrameLayout
+            android:id="@+id/new_tab_button_chrome"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bg_chrome_add_button"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/action_new_tab"
+                app:srcCompat="@drawable/ic_round_add"
+                app:tint="#0B1F3A" />
+        </FrameLayout>
+
+        <!-- Mode Toggle Group: Normal [24] | Incognito | Grid [::] -->
+        <LinearLayout
+            android:id="@+id/tab_count_group"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_centerInParent="true"
+            android:background="@drawable/bg_chrome_count_group"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <!-- Normal Tabs Mode Button -->
+            <FrameLayout
+                android:id="@+id/tab_mode_normal"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_tab_mode_active"
+                android:clickable="true"
+                android:focusable="true">
+
+                <FrameLayout
+                    android:id="@+id/tab_count_container"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_tab_count_badge">
+
+                    <TextView
+                        android:id="@+id/tab_count_text_drawer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:textColor="?attr/tabTextPrimary"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        tools:text="24" />
+                </FrameLayout>
+            </FrameLayout>
+
+            <!-- Incognito Tabs Mode Button -->
+            <FrameLayout
+                android:id="@+id/tab_mode_incognito"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/incognito_icon_drawer"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/action_incognito"
+                    app:srcCompat="@drawable/incognito_mode"
+                    app:tint="?attr/tabTextPrimary" />
+            </FrameLayout>
+
+            <!-- Grid View Icon Button -->
+            <ImageView
+                android:id="@+id/grid_view_button"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@null"
+                android:padding="6dp"
+                app:srcCompat="@drawable/ic_grid_view"
+                app:tint="?attr/tabTextPrimary" />
+        </LinearLayout>
+
+        <!-- Overflow Menu ⋮ -->
+        <ImageView
+            android:id="@+id/more_button_tabs"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@null"
+            android:padding="10dp"
+            app:srcCompat="@drawable/ic_baseline_more_vert"
+            app:tint="?attr/tabTextSecondary" />
+
+    </RelativeLayout>
+
+    <!-- Search Tabs Bar -->
+    <LinearLayout
+        android:id="@+id/search_tabs_container"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_chrome_search"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="28dp"
+        android:paddingEnd="16dp">
+
+        <EditText
+            android:id="@+id/search_tabs_input"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="@string/tabs_search_hint"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:singleLine="true"
+            android:textColor="?attr/tabTextPrimary"
+            android:textColorHint="?attr/tabTextSecondary"
+            android:textSize="15sp" />
+
+        <ImageView
+            android:id="@+id/clear_search_tabs"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@null"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_action_delete"
+            app:tint="?attr/tabTextSecondary" />
+    </LinearLayout>
+
+    <!-- Inactive Tabs Banner Card -->
+    <LinearLayout
+        android:id="@+id/inactive_tabs_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_tab_banner"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="14dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:contentDescription="@null"
+            app:srcCompat="@drawable/ic_tab_stack"
+            app:tint="?attr/tabTextSecondary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/inactive_tabs_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/tabTextPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="(3) неактивных объекта" />
+
+            <TextView
+                android:id="@+id/inactive_tabs_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/tabs_inactive_subtitle"
+                android:textColor="?attr/tabTextSecondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@null"
+            app:srcCompat="@drawable/ic_chevron_right"
+            app:tint="?attr/tabTextSecondary" />
+    </LinearLayout>
+
+    <!-- Tabs Grid / List View -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/tabs_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="ifContentScrolls"
+            android:paddingStart="12dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="16dp" />
+
+        <TextView
+            android:id="@+id/tabs_empty_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/tabs_none"
+            android:textColor="?attr/tabTextSecondary"
+            android:textSize="15sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+</LinearLayout>

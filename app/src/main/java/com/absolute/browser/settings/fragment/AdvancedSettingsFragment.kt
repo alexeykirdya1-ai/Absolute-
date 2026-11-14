@@ -1,0 +1,204 @@
+package com.absolute.browser.settings.fragment
+
+import android.os.Bundle
+import com.absolute.browser.DeviceCapabilities
+import com.absolute.browser.R
+import com.absolute.browser.browser.SearchBoxDisplayChoice
+import com.absolute.browser.constant.TEXT_ENCODINGS
+import com.absolute.browser.di.injector
+import com.absolute.browser.extensions.resizeAndShow
+import com.absolute.browser.extensions.withSingleChoiceItems
+import com.absolute.browser.isSupported
+import com.absolute.browser.preference.UserPreferences
+import com.absolute.browser.view.RenderingMode
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import javax.inject.Inject
+
+/**
+ * The advanced settings of the app.
+ */
+class AdvancedSettingsFragment : AbstractSettingsFragment() {
+
+    @Inject internal lateinit var userPreferences: UserPreferences
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        injector.inject(this)
+
+        clickableDynamicPreference(
+            preference = SETTINGS_RENDERING_MODE,
+            summary = userPreferences.renderingMode.toDisplayString(),
+            onClick = this::showRenderingDialogPicker
+        )
+
+        clickableDynamicPreference(
+            preference = SETTINGS_TEXT_ENCODING,
+            summary = userPreferences.textEncoding,
+            onClick = this::showTextEncodingDialogPicker
+        )
+
+        clickableDynamicPreference(
+            preference = SETTINGS_URL_CONTENT,
+            summary = userPreferences.urlBoxContentChoice.toDisplayString(),
+            onClick = this::showUrlBoxDialogPicker
+        )
+
+        switchPreference(
+            preference = SETTINGS_NEW_WINDOW,
+            isChecked = userPreferences.popupsEnabled,
+            onCheckChange = { userPreferences.popupsEnabled = it }
+        )
+
+        switchPreference(
+            preference = SETTINGS_ENABLE_COOKIES,
+            isChecked = userPreferences.cookiesEnabled,
+            onCheckChange = { userPreferences.cookiesEnabled = it }
+        )
+        switchPreference(
+                preference = SETTINGS_BLOCK_INTENT,
+                isChecked = userPreferences.blockIntent,
+                onCheckChange = { userPreferences.blockIntent = it }
+        )
+
+        switchPreference(
+            preference = SETTINGS_COOKIES_INCOGNITO,
+            isChecked = userPreferences.incognitoCookiesEnabled,
+            onCheckChange = { userPreferences.incognitoCookiesEnabled = it }
+        )
+
+        switchPreference(
+                preference = SETTINGS_SHOW_SSL,
+                isChecked = userPreferences.ssl,
+                onCheckChange = { userPreferences.ssl = it }
+        )
+
+        switchPreference(
+            preference = SETTINGS_RESTORE_TABS,
+            isChecked = userPreferences.restoreLostTabsEnabled,
+            onCheckChange = { userPreferences.restoreLostTabsEnabled = it }
+        )
+
+        val incognitoCheckboxPreference = switchPreference(
+                preference = SETTINGS_COOKIES_INCOGNITO,
+                isEnabled = !DeviceCapabilities.FULL_INCOGNITO.isSupported,
+                isChecked = if (DeviceCapabilities.FULL_INCOGNITO.isSupported) {
+                    userPreferences.cookiesEnabled
+                } else {
+                    userPreferences.incognitoCookiesEnabled
+                },
+                summary = if (DeviceCapabilities.FULL_INCOGNITO.isSupported) {
+                    getString(R.string.incognito_cookies_new)
+                } else {
+                    null
+                },
+                onCheckChange = { userPreferences.incognitoCookiesEnabled = it }
+        )
+
+        switchPreference(
+                preference = SETTINGS_ENABLE_COOKIES,
+                isChecked = userPreferences.cookiesEnabled,
+                onCheckChange = {
+                    userPreferences.cookiesEnabled = it
+                    if (DeviceCapabilities.FULL_INCOGNITO.isSupported) {
+                        incognitoCheckboxPreference?.isChecked = it
+                    }
+                }
+        )
+    }
+
+    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+        addPreferencesFromResource(R.xml.preference_advanced)
+    }
+
+    /**
+     * Shows the dialog which allows the user to choose the browser's rendering method.
+     *
+     * @param summaryUpdater the command which allows the summary to be updated.
+     */
+    private fun showRenderingDialogPicker(summaryUpdater: SummaryUpdater) {
+        activity?.let { MaterialAlertDialogBuilder(it) }?.apply {
+            setTitle(resources.getString(R.string.rendering_mode))
+
+            val values = RenderingMode.values().map { Pair(it, it.toDisplayString()) }
+            withSingleChoiceItems(values, userPreferences.renderingMode) {
+                userPreferences.renderingMode = it
+                summaryUpdater.updateSummary(it.toDisplayString())
+
+            }
+            setPositiveButton(resources.getString(R.string.action_ok), null)
+        }?.resizeAndShow()
+
+    }
+
+    /**
+     * Shows the dialog which allows the user to choose the browser's text encoding.
+     *
+     * @param summaryUpdater the command which allows the summary to be updated.
+     */
+    private fun showTextEncodingDialogPicker(summaryUpdater: SummaryUpdater) {
+        activity?.let {
+            MaterialAlertDialogBuilder(it).apply {
+                setTitle(resources.getString(R.string.text_encoding))
+
+                val currentChoice = TEXT_ENCODINGS.indexOf(userPreferences.textEncoding)
+
+                setSingleChoiceItems(TEXT_ENCODINGS, currentChoice) { _, which ->
+                    userPreferences.textEncoding = TEXT_ENCODINGS[which]
+                    summaryUpdater.updateSummary(TEXT_ENCODINGS[which])
+                }
+                setPositiveButton(resources.getString(R.string.action_ok), null)
+            }.resizeAndShow()
+        }
+    }
+
+    /**
+     * Shows the dialog which allows the user to choose the browser's URL box display options.
+     *
+     * @param summaryUpdater the command which allows the summary to be updated.
+     */
+    private fun showUrlBoxDialogPicker(summaryUpdater: SummaryUpdater) {
+        activity?.let { MaterialAlertDialogBuilder(it) }?.apply {
+            setTitle(resources.getString(R.string.url_contents))
+
+            val items = SearchBoxDisplayChoice.values().map { Pair(it, it.toDisplayString()) }
+
+            withSingleChoiceItems(items, userPreferences.urlBoxContentChoice) {
+                userPreferences.urlBoxContentChoice = it
+                summaryUpdater.updateSummary(it.toDisplayString())
+            }
+            setPositiveButton(resources.getString(R.string.action_ok), null)
+        }?.resizeAndShow()
+    }
+
+    private fun SearchBoxDisplayChoice.toDisplayString(): String {
+        val stringArray = resources.getStringArray(R.array.url_content_array)
+        return when (this) {
+            SearchBoxDisplayChoice.URL -> stringArray[0]
+            SearchBoxDisplayChoice.DOMAIN -> stringArray[1]
+            SearchBoxDisplayChoice.TITLE -> stringArray[2]
+        }
+    }
+
+    private fun RenderingMode.toDisplayString(): String = getString(when (this) {
+        RenderingMode.NORMAL -> R.string.name_normal
+        RenderingMode.INVERTED -> R.string.name_inverted
+        RenderingMode.GRAYSCALE -> R.string.name_grayscale
+        RenderingMode.INVERTED_GRAYSCALE -> R.string.name_inverted_grayscale
+        RenderingMode.INCREASE_CONTRAST -> R.string.name_increase_contrast
+    })
+
+    companion object {
+        private const val SETTINGS_NEW_WINDOW = "allow_new_window"
+        private const val SETTINGS_ENABLE_COOKIES = "allow_cookies"
+        private const val SETTINGS_COOKIES_INCOGNITO = "incognito_cookies"
+        private const val SETTINGS_RESTORE_TABS = "restore_tabs"
+        private const val SETTINGS_RENDERING_MODE = "rendering_mode"
+        private const val SETTINGS_URL_CONTENT = "url_contents"
+        private const val SETTINGS_TEXT_ENCODING = "text_encoding"
+        private const val SETTINGS_BLOCK_INTENT = "block_intent"
+        private const val SETTINGS_SHOW_SSL = "show_ssl"
+        private const val SETTINGS_LEGACY_DOWNLOADER = "downloader"
+    }
+
+}

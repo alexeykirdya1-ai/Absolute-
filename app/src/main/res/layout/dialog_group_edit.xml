@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_group_edit_dialog"
+    android:orientation="vertical"
+    android:padding="22dp">
+
+    <TextView
+        android:id="@+id/group_edit_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="?attr/tabTextPrimary"
+        android:textSize="21sp"
+        tools:text="Новая группа вкладок" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/group_edit_name_label"
+        android:textColor="?attr/tabTextSecondary"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/group_edit_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#5F6368"
+        android:hint="@string/group_edit_name_hint"
+        android:imeOptions="actionDone"
+        android:inputType="textCapSentences"
+        android:maxLines="1"
+        android:paddingTop="8dp"
+        android:paddingBottom="10dp"
+        android:textColor="?attr/tabTextPrimary"
+        android:textColorHint="?attr/tabTextSecondary"
+        android:textSize="16sp" />
+
+    <GridLayout
+        android:id="@+id/group_color_grid"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="18dp"
+        android:columnCount="5"
+        android:useDefaultMargins="false" />
+
+    <TextView
+        android:id="@+id/group_edit_done"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/bg_group_edit_done"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="sans-serif-medium"
+        android:paddingStart="24dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="10dp"
+        android:text="@string/group_edit_done"
+        android:textColor="#0B1F3A"
+        android:textSize="15sp" />
+
+</LinearLayout>

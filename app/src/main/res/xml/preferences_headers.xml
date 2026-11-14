@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <androidx.preference.Preference
+        android:fragment="com.absolute.browser.settings.fragment.GeneralSettingsFragment"
+        android:icon="@drawable/ic_settings_general_layers"
+        android:layout="@layout/settings_header_item"
+        android:singleLineTitle="false"
+        android:summary="@string/settings_general_explain"
+        android:title="@string/settings_general"
+        android:tint="#8e4f00" />
+
+    <androidx.preference.Preference
+        android:fragment="com.absolute.browser.settings.fragment.ExportSettingsFragment"
+        android:icon="@drawable/ic_settings_import_export_layers"
+        android:layout="@layout/settings_header_item"
+        android:singleLineTitle="false"
+        android:summary="@string/settings_bookmark_explain"
+        android:title="@string/import_export" />
+
+    <androidx.preference.Preference
+        android:fragment="com.absolute.browser.settings.fragment.DisplaySettingsFragment"
+        android:icon="@drawable/ic_settings_customize_layers"
+        android:layout="@layout/settings_header_item"
+        android:singleLineTitle="false"
+        android:summary="@string/settings_display_explain"
+        android:title="@string/customize"
+        android:tint="#8e4f00" />
+
+    <androidx.preference.Preference
+        android:fragment="com.absolute.browser.settings.fragment.PrivacySettingsFragment"
+        android:icon="@drawable/ic_settings_shield_layers"
+        android:layout="@layout/settings_header_item"
+        android:singleLineTitle="false"
+        android:summary="@string/settings_privacy_explain"
+        android:title="@string/settings_privacy" />
+
+    <androidx.preference.Preference
+        android:fragment="com.absolute.browser.settings.fragment.AdvancedSettingsFragment"
+        android:icon="@drawable/ic_settings_advanced_layers"
+        android:layout="@layout/settings_header_item"
+        android:singleLineTitle="false"
+        android:summary="@string/settings_advanced_explain"
+        android:title="@string/settings_advanced" />
+
+    <androidx.preference.Preference
+        android:fragment="com.absolute.browser.settings.fragment.AdBlockSettingsFragment"
+        android:icon="@drawable/ic_settings_block_layers"
+        android:layout="@layout/settings_header_item"
+        android:singleLineTitle="false"
+        android:summary="@string/adblock_summary"
+        android:title="@string/settings_adblock" />
+
+    <androidx.preference.Preference
+        android:fragment="com.absolute.browser.settings.fragment.ExtensionsSettingsFragment"
+        android:icon="@drawable/ic_settings_extensions"
+        android:layout="@layout/settings_header_item"
+        android:singleLineTitle="false"
+        android:summary="@string/settings_extensions_explain"
+        android:title="@string/extensions" />
+
+    <androidx.preference.Preference
+        android:fragment="com.absolute.browser.settings.fragment.AboutSettingsFragment"
+        android:icon="@drawable/ic_settings_about_layers"
+        android:layout="@layout/settings_header_item"
+        android:singleLineTitle="false"
+        android:summary="@string/settings_about_explain"
+        android:title="@string/settings_about" />
+
+</androidx.preference.PreferenceScreen>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="AnimatedProgressBar">
+        <attr name="progressColor" format="color" />
+        <attr name="bidirectionalAnimate" format="boolean" />
+        <attr name="animationDuration" format="integer" />
+    </declare-styleable>
+
+    <attr name="iconColor" format="reference|color" />
+    <attr name="iconColorState" format="reference|color" />
+    <attr name="autoCompleteTitleColor" format="reference|color" />
+    <attr name="autoCompleteUrlColor" format="reference|color" />
+    <attr name="listBackground" format="reference|color" />
+    <attr name="progressBackgroundColor" format="color" />
+    <attr name="searchBackground" format="reference|color" />
+    <attr name="toolbarSettingsBackground" format="reference|color" />
+    <attr name="drawerBackground" format="reference|color" />
+    <attr name="dividerColor" format="reference|color" />
+    <attr name="selectedBackground" format="reference|color" />
+    <attr name="settingsCardBackground" format="reference|color" />
+    <attr name="menuDividerColor" format="reference|color" />
+
+    <!-- Chrome-style tab switcher -->
+    <attr name="tabDrawerBackground" format="reference|color" />
+    <attr name="tabCardBackground" format="reference|color" />
+    <attr name="tabCardStroke" format="reference|color" />
+    <attr name="tabCardHeaderBackground" format="reference|color" />
+    <attr name="tabCardPreviewBackground" format="reference|color" />
+    <attr name="tabBannerBackground" format="reference|color" />
+    <attr name="tabControlBackground" format="reference|color" />
+    <attr name="tabSkeletonColor" format="reference|color" />
+    <attr name="tabTextPrimary" format="reference|color" />
+    <attr name="tabTextSecondary" format="reference|color" />
+    <attr name="tabBadgeStroke" format="reference|color" />
+    <attr name="tabDanger" format="reference|color" />
+
+    <declare-styleable name="TabCountView">
+        <attr name="tabIconColor" format="reference|color" />
+        <attr name="tabIconTextSize" format="dimension"/>
+        <attr name="tabIconBorderWidth" format="dimension"/>
+        <attr name="tabIconBorderRadius" format="dimension"/>
+    </declare-styleable>
+</resources>

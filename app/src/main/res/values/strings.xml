@@ -4,6 +4,7 @@
     <string name="app_lightning" translatable="false">Lightning</string>
     <string name="app_desc">A free and open source web browser that blocks ads and trackers</string>
     <string name="action_new_tab">New tab</string>
+    <string name="ai_mode">Absoly AI</string>
     <string name="action_share">Share</string>
     <string name="action_print">Print</string>
     <string name="action_history">History</string>

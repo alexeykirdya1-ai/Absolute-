@@ -176,6 +176,7 @@ class PopUpClass {
                 MenuItemClass("find_in_page", R.string.action_find, R.drawable.ic_search, true),
                 MenuItemClass("copy_link", R.string.dialog_copy_link, R.drawable.ic_content_copy_black, true),
                 MenuItemClass("reading_mode", R.string.reading_mode, R.drawable.ic_action_reading, true),
+                MenuItemClass("ai_mode", R.string.ai_mode, R.drawable.ic_experiment, true),
                 MenuDividerClass(),
                 MenuItemClass("page_tools", R.string.dialog_tools_title, R.drawable.ic_page_tools, true),
                 MenuItemClass("add_to_homepage", R.string.action_add_to_homescreen, R.drawable.ic_round_smartphone, true),
@@ -224,6 +225,18 @@ class PopUpClass {
             when((finalMenu[position] as MenuItemClass).id){
                 "new_tab" -> uiController!!.newTabButtonClicked() // 0 - New tab
                 "new_private_tab" -> view.context.startActivity(Intent(view.context, IncognitoActivity::class.java)) // 1 - New incognito tab
+                "ai_mode" -> {
+                    val activeTab = activity.tabsManager.currentTab
+                    val title = activeTab?.title ?: ""
+                    val url = activeTab?.url ?: ""
+                    com.absolute.browser.ai.AbsolyAiDialog(
+                        activity = activity,
+                        initialQuery = "",
+                        pageTitle = title,
+                        pageUrl = url,
+                        pageText = ""
+                    ).show()
+                }
                 "share" -> IntentUtils(activity).shareUrl(currentUrl, currentView?.title) // 2 - Share
                 "print" -> currentView!!.geckoView?.let { currentView.createWebPagePrint(it) } // 3 - Print
                 "history" -> view.context.startActivity(Intent(view.context, HistoryActivity::class.java)) // 4 - History

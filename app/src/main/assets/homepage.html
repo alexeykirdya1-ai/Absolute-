@@ -6,62 +6,60 @@
 <title>${TITLE}</title>
 <style>
     :root {
-        --bg: #ffffff;
-        --text: #202124;
-        --muted: #5f6368;
+        --bg: #0f172a;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --field: #1e293b;
+        --field-border: rgba(255, 255, 255, 0.12);
+        --field-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+        --card: rgba(30, 41, 59, 0.7);
+        --card-border: rgba(255, 255, 255, 0.1);
+        --accent: #38bdf8;
+        --accent-glow: rgba(56, 189, 248, 0.25);
+        --danger: #f87171;
+    }
+
+    body.theme-light {
+        --bg: #f8fafc;
+        --text: #0f172a;
+        --muted: #64748b;
         --field: #ffffff;
-        --field-border: #dfe1e5;
-        --field-shadow: 0 1px 6px rgba(32, 33, 36, 0.22);
-        --tile: #f1f3f4;
-        --tile-border: transparent;
-        --card: #ffffff;
-        --card-border: #e8eaed;
-        --menu: #ffffff;
-        --menu-border: #dadce0;
-        --menu-hover: #f1f3f4;
-        --danger: #d93025;
-        --accent: #1a73e8;
+        --field-border: #cbd5e1;
+        --field-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+        --card: rgba(255, 255, 255, 0.85);
+        --card-border: #e2e8f0;
+        --accent: #0284c7;
+        --accent-glow: rgba(2, 132, 199, 0.2);
     }
 
     body.theme-dark {
-        --bg: #202124;
-        --text: #e8eaed;
-        --muted: #9aa0a6;
-        --field: #303134;
-        --field-border: #5f6368;
-        --field-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
-        --tile: #303134;
-        --tile-border: transparent;
-        --card: #2a2b2e;
-        --card-border: #3c4043;
-        --menu: #2a2b2e;
-        --menu-border: #3c4043;
-        --menu-hover: #3c4043;
-        --danger: #f28b82;
-        --accent: #8ab4f8;
+        --bg: #0f172a;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --field: #1e293b;
+        --field-border: rgba(255, 255, 255, 0.12);
+        --field-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+        --card: rgba(30, 41, 59, 0.7);
+        --card-border: rgba(255, 255, 255, 0.1);
+        --accent: #38bdf8;
+        --accent-glow: rgba(56, 189, 248, 0.25);
     }
 
     body.theme-black {
         --bg: #000000;
-        --text: #f2f2f5;
-        --muted: #9aa0a6;
-        --field: #1e1f22;
-        --field-border: #3c4043;
-        --field-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
-        --tile: #1e1f22;
-        --tile-border: #2a2b2e;
-        --card: #121214;
-        --card-border: #2a2b2e;
-        --menu: #1e1f22;
-        --menu-border: #3c4043;
-        --menu-hover: #2a2b2e;
-        --danger: #f28b82;
-        --accent: #8ab4f8;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --field: #121215;
+        --field-border: #27272a;
+        --field-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+        --card: #121215;
+        --card-border: #27272a;
+        --accent: #38bdf8;
+        --accent-glow: rgba(56, 189, 248, 0.2);
     }
 
-    /* The page paints its own palette, so tell the engine not to auto-darken it. */
-    html { color-scheme: light; }
-    html.theme-dark, html.theme-black { color-scheme: dark; }
+    html { color-scheme: dark; }
+    html.theme-light { color-scheme: light; }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -73,7 +71,7 @@
         color: var(--text);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         text-align: center;
-        transition: background-color .18s ease, color .18s ease;
+        transition: background-color .2s ease, color .2s ease;
     }
 
     .page {
@@ -81,22 +79,76 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 15vh 0 24px;
+        padding: max(16px, env(safe-area-inset-top, 16px)) 16px 32px;
     }
 
+    /* Top Bar with Weather Widget */
+    .top-bar {
+        width: min(100%, 560px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+    }
+
+    .weather-widget {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 20px;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        cursor: pointer;
+        user-select: none;
+        transition: transform .15s ease, border-color .15s ease;
+    }
+
+    .weather-widget:active {
+        transform: scale(0.97);
+    }
+
+    .weather-icon {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .weather-temp {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+    }
+
+    .weather-city {
+        font-size: 12px;
+        color: var(--muted);
+        max-width: 90px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Brand Logo & Wordmark */
     .brand {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 12px;
-        min-height: 56px;
-        margin-bottom: 4px;
+        gap: 14px;
+        min-height: 60px;
+        margin-top: 10vh;
+        margin-bottom: 6px;
         user-select: none;
     }
 
     .brand-icon {
-        width: 46px;
-        height: 46px;
+        width: 48px;
+        height: 48px;
         border-radius: 14px;
         object-fit: contain;
         display: none;
@@ -105,10 +157,10 @@
     .brand-icon.show { display: block; }
 
     .wordmark {
-        font-size: 38px;
+        font-size: 42px;
         line-height: 1;
-        font-weight: 700;
-        letter-spacing: -1px;
+        font-weight: 800;
+        letter-spacing: -1.2px;
     }
 
     .wordmark .g1 { color: #4285f4; }
@@ -119,50 +171,52 @@
     .wordmark .g6 { color: #ea4335; }
 
     .wordmark.yandex { color: #fc3f1d; letter-spacing: -1.5px; font-weight: 800; }
-    .wordmark.bing { color: #0d7a6b; font-weight: 600; }
+    .wordmark.bing { color: #0d7a6b; font-weight: 700; }
     .wordmark.duckduckgo { color: var(--text); font-weight: 700; }
     .wordmark.duckduckgo .duck-red { color: #de5833; }
-    .wordmark.custom { color: var(--text); font-weight: 700; letter-spacing: 0; }
+    .wordmark.custom { color: var(--text); font-weight: 800; letter-spacing: 0; }
 
     .tagline {
         color: var(--muted);
-        font-size: 13px;
-        margin: 2px 0 20px;
+        font-size: 13.5px;
+        margin: 4px 0 24px;
         letter-spacing: .2px;
+    }
+
+    /* Search Box Container */
+    .search-container {
+        width: min(100%, 560px);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
     }
 
     .search-panel {
         display: flex;
         align-items: center;
-        width: min(92%, 560px);
-        height: 52px;
-        margin: 0 auto;
-        padding: 0 6px 0 16px;
-        border-radius: 26px;
+        width: 100%;
+        height: 54px;
+        padding: 0 6px 0 18px;
+        border-radius: 27px;
         background: var(--field);
         border: 1px solid var(--field-border);
         box-shadow: var(--field-shadow);
-        transition: box-shadow .18s ease, border-color .18s ease, background .18s ease;
+        transition: box-shadow .2s ease, border-color .2s ease, background .2s ease;
     }
 
     .search-panel:focus-within {
-        box-shadow: 0 1px 10px rgba(32, 33, 36, .35);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-glow), var(--field-shadow);
     }
 
-    body.theme-dark .search-panel:focus-within,
-    body.theme-black .search-panel:focus-within {
-        box-shadow: 0 1px 12px rgba(0, 0, 0, .75);
-        border-color: #8ab4f8;
-    }
-
-    body.engine-yandex .search-panel { border-radius: 14px; }
-    body.engine-bing .search-panel { border-radius: 12px; }
-    body.engine-duckduckgo .search-panel { border-radius: 14px; }
-    body.engine-custom .search-panel { border-radius: 22px; }
+    body.engine-yandex .search-panel { border-radius: 16px; }
+    body.engine-bing .search-panel { border-radius: 14px; }
+    body.engine-duckduckgo .search-panel { border-radius: 16px; }
+    body.engine-custom .search-panel { border-radius: 24px; }
 
     .search-icon {
-        width: 21px;
-        height: 21px;
+        width: 20px;
+        height: 20px;
         flex: 0 0 auto;
         color: var(--muted);
     }
@@ -171,7 +225,7 @@
         flex: 1 1 auto;
         min-width: 0;
         height: 100%;
-        margin: 0 10px;
+        margin: 0 12px;
         border: none;
         outline: none;
         background: transparent;
@@ -183,1130 +237,550 @@
 
     #search_input::placeholder { color: var(--muted); }
 
+    .search-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex: 0 0 auto;
+    }
+
+    .btn-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        transition: background .15s ease, color .15s ease;
+    }
+
+    .btn-icon:hover, .btn-icon:active {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text);
+    }
+
     .search-submit {
         flex: 0 0 auto;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
-        height: 40px;
-        min-width: 44px;
-        padding: 0 10px;
+        height: 42px;
+        padding: 0 16px;
         border: none;
-        border-radius: 20px;
-        background: transparent;
-        color: var(--muted);
+        border-radius: 21px;
+        background: var(--accent);
+        color: #04060f;
         font-family: inherit;
-        font-size: 15px;
+        font-size: 14.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: opacity .15s ease, transform .15s ease;
+    }
+
+    .search-submit:active { transform: scale(0.96); }
+
+    body.engine-yandex .search-submit { background: #fc3f1d; color: #ffffff; border-radius: 12px; }
+    body.engine-bing .search-submit { background: #0d7a6b; color: #ffffff; border-radius: 10px; }
+    body.engine-duckduckgo .search-submit { background: #de5833; color: #ffffff; border-radius: 14px; }
+
+    /* Quick Pills (AI Mode, Incognito Mode) */
+    .pills-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .pill-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 20px;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        color: var(--text);
+        font-size: 13px;
         font-weight: 600;
         cursor: pointer;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition: border-color .15s ease, background .15s ease, transform .15s ease;
     }
 
-    .search-submit .submit-label { display: none; }
-    .search-submit .submit-icon { display: inline-flex; width: 21px; height: 21px; }
+    .pill-btn:active { transform: scale(0.96); }
 
-    body.engine-yandex .search-submit {
-        background: #fc3f1d;
-        color: #ffffff;
-        border-radius: 10px;
-        padding: 0 18px;
+    .pill-btn.ai {
+        border-color: rgba(56, 189, 248, 0.35);
+        color: #38bdf8;
+        background: rgba(56, 189, 248, 0.08);
     }
 
-    body.engine-yandex .search-submit .submit-label { display: inline; }
-    body.engine-yandex .search-submit .submit-icon { display: none; }
-
-    body.engine-bing .search-submit {
-        background: #0d7a6b;
-        color: #ffffff;
-        border-radius: 9px;
-        padding: 0 16px;
+    .pill-btn.incognito {
+        border-color: rgba(192, 132, 252, 0.35);
+        color: #c084fc;
+        background: rgba(192, 132, 252, 0.08);
     }
 
-    body.engine-bing .search-submit .submit-label { display: inline; }
-    body.engine-bing .search-submit .submit-icon { display: none; }
-
-    body.engine-duckduckgo .search-submit {
-        background: #de5833;
-        color: #ffffff;
-        border-radius: 19px;
-        padding: 0 16px;
-    }
-
-    body.engine-duckduckgo .search-submit .submit-label { display: inline; }
-    body.engine-duckduckgo .search-submit .submit-icon { display: none; }
-
+    /* Shortcuts Grid */
     .shortcuts-wrap {
-        width: min(94%, 520px);
-        margin: 34px auto 0;
+        width: min(100%, 540px);
+        margin: 36px auto 0;
     }
 
-    .shortcuts-title {
+    .shortcuts-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0 6px;
+        padding: 0 4px;
         margin-bottom: 14px;
         color: var(--muted);
         font-size: 13px;
         font-weight: 600;
-        letter-spacing: .3px;
-        text-transform: uppercase;
+    }
+
+    .add-shortcut-btn {
+        background: transparent;
+        border: none;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 8px;
     }
 
     .shortcuts-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 18px 10px;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
     }
 
-    .shortcut {
+    @media (max-width: 480px) {
+        .shortcuts-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .shortcut-item {
         position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 8px;
-        padding: 4px 2px;
-        border: none;
-        background: transparent;
+        text-decoration: none;
         color: var(--text);
-        font-family: inherit;
         cursor: pointer;
         user-select: none;
-        -webkit-user-select: none;
-        touch-action: manipulation;
     }
 
     .shortcut-icon {
         position: relative;
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        background: var(--card);
+        border: 1px solid var(--card-border);
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 54px;
-        height: 54px;
-        border-radius: 50%;
-        background: var(--tile);
-        border: 1px solid var(--tile-border);
-        overflow: hidden;
-        font-size: 24px;
-        font-weight: 600;
-        color: var(--text);
-        transition: transform .12s ease, background .18s ease;
+        font-size: 18px;
+        font-weight: 700;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        transition: transform .15s ease, border-color .15s ease;
     }
 
-    .shortcut:active .shortcut-icon { transform: scale(.92); background: var(--menu-hover); }
+    .shortcut-item:active .shortcut-icon { transform: scale(0.92); }
 
     .shortcut-icon img {
-        width: 30px;
-        height: 30px;
+        width: 26px;
+        height: 26px;
         object-fit: contain;
         border-radius: 6px;
     }
 
-    .shortcut-icon .letter {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-        color: #ffffff;
-        font-size: 24px;
-        font-weight: 600;
-    }
-
-    .shortcut-icon .pin-badge {
+    .shortcut-pin {
         position: absolute;
-        right: 1px;
-        bottom: 1px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 18px;
-        height: 18px;
+        top: -4px;
+        right: -4px;
+        width: 16px;
+        height: 16px;
         border-radius: 50%;
         background: var(--accent);
-        color: var(--bg);
-        border: 2px solid var(--bg);
+        color: #000;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
-    .shortcut-icon .pin-badge svg { width: 10px; height: 10px; }
-
     .shortcut-label {
-        max-width: 78px;
+        font-size: 12px;
+        color: var(--text);
+        max-width: 68px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        font-size: 12px;
-        color: var(--text);
     }
 
-    .shortcut.add .shortcut-icon {
-        background: transparent;
-        border: 1px dashed var(--field-border);
-        color: var(--muted);
-        font-size: 28px;
-        font-weight: 300;
-    }
-
-    .shortcut.add .shortcut-icon svg { width: 24px; height: 24px; }
-    .shortcut.add .shortcut-label { color: var(--muted); }
-
-    .news {
-        width: min(94%, 560px);
-        margin: 30px auto 0;
+    /* Modal dialog */
+    .modal-overlay {
         display: none;
-    }
-
-    .news.visible { display: block; }
-
-    .news-card {
-        text-align: left;
-        background: var(--card);
-        border: 1px solid var(--card-border);
-        border-radius: 16px;
-        overflow: hidden;
-        margin-bottom: 14px;
-    }
-
-    .news-card img { width: 100%; display: block; }
-    .news-card .news-body { padding: 12px 14px 16px; }
-    .news-card h2 { margin: 0 0 6px; font-size: 16px; line-height: 1.35; }
-    .news-card p { margin: 0; font-size: 12px; color: var(--muted); }
-
-    /* Long-press shortcut menu */
-    .menu-overlay {
         position: fixed;
         inset: 0;
-        z-index: 40;
-        display: none;
-        background: transparent;
-    }
-
-    .menu-overlay.show { display: block; }
-
-    .shortcut-menu {
-        position: fixed;
-        z-index: 41;
-        width: 286px;
-        max-width: calc(100vw - 24px);
-        padding: 6px;
-        border-radius: 18px;
-        background: var(--menu);
-        border: 1px solid var(--menu-border);
-        box-shadow: 0 12px 42px rgba(0, 0, 0, .42);
-        display: none;
-        text-align: left;
-    }
-
-    .shortcut-menu.show { display: block; }
-
-    .menu-title {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 12px 12px;
-        border-bottom: 1px solid var(--menu-border);
-        margin-bottom: 4px;
-    }
-
-    .menu-title .menu-favicon {
-        width: 30px;
-        height: 30px;
-        border-radius: 9px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--tile);
-        overflow: hidden;
-        flex: 0 0 auto;
-        font-size: 15px;
-        font-weight: 600;
-        color: var(--text);
-    }
-
-    .menu-title .menu-favicon img { width: 20px; height: 20px; object-fit: contain; }
-    .menu-title .menu-name { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-    .menu-item {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        width: 100%;
-        padding: 11px 12px;
-        border: none;
-        border-radius: 11px;
-        background: transparent;
-        color: var(--text);
-        font-family: inherit;
-        font-size: 14.5px;
-        text-align: left;
-        cursor: pointer;
-    }
-
-    .menu-item:active, .menu-item:hover { background: var(--menu-hover); }
-    .menu-item svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--muted); }
-    .menu-item.danger { color: var(--danger); }
-    .menu-item.danger svg { color: var(--danger); }
-    .menu-item .chevron { margin-left: auto; }
-
-    .submenu {
-        display: none;
-        padding: 2px 0 4px 34px;
-    }
-
-    .submenu.show { display: block; }
-
-    .submenu button {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: 100%;
-        padding: 9px 10px;
-        border: none;
-        border-radius: 9px;
-        background: transparent;
-        color: var(--text);
-        font-family: inherit;
-        font-size: 14px;
-        text-align: left;
-    }
-
-    .submenu button:active { background: var(--menu-hover); }
-    .submenu .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
-
-    /* Add / edit shortcut dialog */
-    .modal {
-        position: fixed;
-        inset: 0;
-        z-index: 60;
-        display: none;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        z-index: 100;
         align-items: center;
         justify-content: center;
         padding: 20px;
-        background: rgba(0, 0, 0, .5);
     }
 
-    .modal.show { display: flex; }
+    .modal-overlay.show { display: flex; }
 
-    .modal-card {
+    .modal-box {
         width: min(100%, 380px);
-        padding: 22px 20px 16px;
+        background: var(--field);
+        border: 1px solid var(--field-border);
         border-radius: 24px;
-        background: var(--menu);
-        color: var(--text);
-        box-shadow: 0 18px 60px rgba(0, 0, 0, .5);
+        padding: 24px;
         text-align: left;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.5);
     }
 
-    .modal-card h2 {
-        margin: 0 0 6px;
-        font-size: 19px;
-        font-weight: 600;
-    }
-
-    .modal-card .modal-sub {
+    .modal-title {
+        font-size: 18px;
+        font-weight: 700;
         margin: 0 0 16px;
-        font-size: 13px;
-        color: var(--muted);
     }
 
-    .modal-card label {
+    .input-group {
+        margin-bottom: 14px;
+    }
+
+    .input-group label {
         display: block;
-        margin: 12px 0 6px;
         font-size: 12px;
-        font-weight: 600;
         color: var(--muted);
+        margin-bottom: 6px;
+        font-weight: 600;
     }
 
-    .modal-card input {
+    .input-group input {
         width: 100%;
-        height: 46px;
+        height: 44px;
         padding: 0 14px;
         border-radius: 12px;
+        background: var(--bg);
         border: 1px solid var(--field-border);
-        background: var(--field);
         color: var(--text);
-        font-family: inherit;
-        font-size: 15px;
+        font-size: 14px;
         outline: none;
     }
-
-    .modal-card input:focus { border-color: var(--accent); }
 
     .modal-actions {
         display: flex;
         justify-content: flex-end;
-        gap: 8px;
+        gap: 10px;
         margin-top: 20px;
     }
 
-    .modal-actions button {
+    .modal-btn {
         height: 40px;
         padding: 0 18px;
+        border-radius: 12px;
         border: none;
-        border-radius: 20px;
-        font-family: inherit;
         font-size: 14px;
         font-weight: 600;
         cursor: pointer;
-        background: transparent;
-        color: var(--accent);
     }
 
-    .modal-actions button.primary { background: var(--accent); color: var(--bg); }
-    .modal-actions button:active { filter: brightness(.9); }
+    .modal-btn.cancel { background: transparent; color: var(--muted); }
+    .modal-btn.confirm { background: var(--accent); color: #04060f; }
 
-    .toast {
-        position: fixed;
-        left: 50%;
-        bottom: 28px;
-        transform: translateX(-50%) translateY(20px);
-        z-index: 80;
-        padding: 11px 18px;
-        border-radius: 22px;
-        background: #323232;
-        color: #ffffff;
-        font-size: 13px;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity .2s ease, transform .2s ease;
-        white-space: nowrap;
-    }
-
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 360px) {
-        .shortcuts-grid { gap: 16px 6px; }
-        .shortcut-icon { width: 48px; height: 48px; }
-        .wordmark { font-size: 32px; }
-    }
-
-    /* Google Engine Styles (Screenshot 1) */
-    html.engine-google body .page, body.engine-google .page {
-        padding-top: 8vh;
-    }
-    html.engine-google body .brand, body.engine-google .brand {
-        margin-bottom: 24px;
-    }
-    html.engine-google body .brand .wordmark, body.engine-google .brand .wordmark {
-        font-size: 54px;
-        font-weight: 500;
-        letter-spacing: -1.5px;
-        color: #ffffff;
-    }
-    html.engine-google body .brand .wordmark span, body.engine-google .brand .wordmark span {
-        color: #ffffff !important;
-    }
-    html.engine-google body .tagline, body.engine-google .tagline { display: none; }
-
-    html.engine-google body .search-panel, body.engine-google .search-panel {
-        background: #ffffff;
-        color: #202124;
-        border: none;
-        border-radius: 28px;
-        height: 56px;
-        padding: 0 16px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-    }
-    html.engine-google body #search_input, body.engine-google #search_input {
-        color: #202124;
-        font-size: 17px;
-    }
-    html.engine-google body #search_input::placeholder, body.engine-google #search_input::placeholder {
-        color: #5f6368;
-    }
-
-    html.engine-google body .default-search-icon, body.engine-google .default-search-icon,
-    html.engine-google body .yandex-badge, body.engine-google .yandex-badge,
-    html.engine-google body .mic-btn, body.engine-google .mic-btn,
-    html.engine-google body .search-submit, body.engine-google .search-submit,
-    html.engine-google body .yandex-top-header, body.engine-google .yandex-top-header { display: none !important; }
-
-    html.engine-google body .google-badge, body.engine-google .google-badge { display: flex; align-items: center; justify-content: center; margin-right: 8px; }
-    html.engine-google body .search-actions, body.engine-google .search-actions { display: flex; align-items: center; gap: 8px; }
-    html.engine-google body .camera-btn, body.engine-google .camera-btn { display: flex; background: transparent; border: none; color: #202124; padding: 4px; cursor: pointer; }
-
-    /* Google Action Pills */
-    .google-action-pills {
-        display: none;
-        justify-content: center;
-        gap: 12px;
-        width: min(92%, 560px);
-        margin: 16px auto 0;
-    }
-    html.engine-google body .google-action-pills, body.engine-google .google-action-pills {
+    .popular-cities {
         display: flex;
-    }
-    .pill-btn {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        flex-wrap: wrap;
         gap: 8px;
-        height: 50px;
-        border-radius: 25px;
-        background: #ffffff;
-        color: #121214;
-        border: none;
-        font-family: inherit;
-        font-size: 15px;
-        font-weight: 600;
-        cursor: pointer;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
-    .pill-btn svg { width: 22px; height: 22px; color: #121214; }
-
-    /* Shortcuts wrapper inside dark card container for Google */
-    html.engine-google body .shortcuts-wrap, body.engine-google .shortcuts-wrap {
-        background: #1E1F22;
-        border-radius: 24px;
-        padding: 18px 12px;
-        margin-top: 24px;
-        border: 1px solid #2A2B2E;
-    }
-    html.engine-google body .shortcuts-title, body.engine-google .shortcuts-title { display: none; }
-
-    /* Yandex Engine Styles (Screenshot 2) */
-    html.engine-yandex body .page, body.engine-yandex .page {
-        padding-top: 22vh;
-    }
-    html.engine-yandex body .brand, body.engine-yandex .brand,
-    html.engine-yandex body .tagline, body.engine-yandex .tagline,
-    html.engine-yandex body .search-submit, body.engine-yandex .search-submit,
-    html.engine-yandex body .default-search-icon, body.engine-yandex .default-search-icon,
-    html.engine-yandex body .google-badge, body.engine-yandex .google-badge,
-    html.engine-yandex body .google-action-pills, body.engine-yandex .google-action-pills { display: none !important; }
-
-    .yandex-top-header {
-        display: none;
-        align-items: center;
-        justify-content: space-between;
-        width: min(92%, 560px);
-        margin: 0 auto 20px;
-        color: #9AA0A6;
-        font-size: 16px;
-    }
-    html.engine-yandex body .yandex-top-header, body.engine-yandex .yandex-top-header {
-        display: flex;
-    }
-    .weather-widget, .location-widget {
-        display: flex;
-        align-items: center;
-        gap: 8px;
+        margin-top: 10px;
     }
 
-    html.engine-yandex body .search-panel, body.engine-yandex .search-panel {
-        background: #33353A;
-        border: none;
-        border-radius: 26px;
-        height: 52px;
-        padding: 0 12px 0 8px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    }
-    html.engine-yandex body #search_input, body.engine-yandex #search_input {
-        color: #ffffff;
-        font-size: 16px;
-    }
-    html.engine-yandex body #search_input::placeholder, body.engine-yandex #search_input::placeholder {
-        color: #9AA0A6;
-    }
-
-    html.engine-yandex body .yandex-badge, body.engine-yandex .yandex-badge {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .yandex-icon-circle {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: #FF3B30;
-        color: #ffffff;
-        font-weight: 800;
-        font-size: 19px;
-        font-family: sans-serif;
-    }
-    html.engine-yandex body .search-actions, body.engine-yandex .search-actions { display: flex; align-items: center; gap: 8px; }
-    html.engine-yandex body .mic-btn, body.engine-yandex .mic-btn,
-    html.engine-yandex body .camera-btn, body.engine-yandex .camera-btn {
-        display: flex;
-        background: transparent;
-        border: none;
-        color: #9AA0A6;
-        padding: 4px;
+    .city-chip {
+        padding: 6px 12px;
+        border-radius: 12px;
+        background: var(--bg);
+        border: 1px solid var(--card-border);
+        font-size: 12.5px;
         cursor: pointer;
     }
 </style>
 </head>
 <body class="theme-${THEME} engine-${ENGINE}">
-    <div class="page">
-        <!-- Yandex Top Header (Weather & Location) -->
-        <div class="yandex-top-header" id="yandex_top_header">
-            <div class="weather-widget">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10a6 6 0 0 0-12 0 4 4 0 0 0 0 8h12a4 4 0 0 0 0-8z"/></svg>
-                <span>+2°</span>
-            </div>
-            <div class="location-widget">
-                <span>Озёры</span>
-            </div>
+<div class="page">
+    <!-- Top Bar with Weather -->
+    <div class="top-bar">
+        <div class="weather-widget" id="weather_widget" onclick="openWeatherModal()">
+            <div class="weather-icon" id="weather_icon">🌤️</div>
+            <div class="weather-temp" id="weather_temp">--°C</div>
+            <div class="weather-city" id="weather_city">Москва</div>
         </div>
+    </div>
 
-        <div class="brand">
-            <img class="brand-icon" id="brand_icon" src="${LOGO}" alt="">
-            <div class="wordmark ${ENGINE}">${BRAND}</div>
-        </div>
-        <div class="tagline">${TAGLINE}</div>
+    <!-- Brand Header -->
+    <div class="brand">
+        <img class="brand-icon" id="brand_icon" src="${LOGO}" alt="logo">
+        <div class="wordmark ${ENGINE}">${BRAND}</div>
+    </div>
+    <div class="tagline">${TAGLINE}</div>
 
-        <form class="search-panel" id="search_bar" autocomplete="off" onsubmit="return search();">
-            <!-- Google Left Badge (Google G Logo) -->
-            <span class="engine-badge google-badge">
-                <svg viewBox="0 0 24 24" width="22" height="22">
-                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-                </svg>
-            </span>
-
-            <!-- Yandex Left Badge (Red Ya Circle) -->
-            <span class="engine-badge yandex-badge">
-                <span class="yandex-icon-circle">Я</span>
-            </span>
-
-            <span class="search-icon default-search-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                    <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path>
-                </svg>
-            </span>
-
-            <input class="search" type="text" value="" id="search_input" placeholder="${PLACEHOLDER}" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="search" enterkeyhint="search">
-
+    <!-- Search Section -->
+    <div class="search-container">
+        <form class="search-panel" id="search_form" action="javascript:void(0);" onsubmit="doSearch();">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search_input" autocomplete="off" placeholder="${PLACEHOLDER}">
             <div class="search-actions">
-                <!-- Yandex Mic Button -->
-                <button type="button" class="action-btn mic-btn" id="mic_btn" title="Голосовой поиск">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+                <button type="button" class="btn-icon" title="Голосовой поиск" onclick="startVoiceSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                    </svg>
                 </button>
-                <!-- Camera / Lens Button for Google & Yandex -->
-                <button type="button" class="action-btn camera-btn" id="camera_btn" title="Поиск по картинке">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                <button type="submit" class="search-submit">
+                    <span class="submit-label">${SUBMIT_LABEL}</span>
+                    <svg class="submit-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
                 </button>
             </div>
-
-            <button class="search-submit" id="search_submit" type="submit" aria-label="Search">
-                <span class="submit-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                        <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path>
-                    </svg>
-                </span>
-                <span class="submit-label">${SUBMIT_LABEL}</span>
-            </button>
         </form>
 
-        <!-- Google Action Pills: Режим ИИ & Инкогнито -->
-        <div class="google-action-pills" id="google_action_pills">
-            <button type="button" class="pill-btn ai-mode" onclick="openAiMode()">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        <!-- Quick Action Pills -->
+        <div class="pills-row">
+            <button type="button" class="pill-btn ai" onclick="triggerAiMode()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                </svg>
                 <span>Режим ИИ</span>
             </button>
-            <button type="button" class="pill-btn incognito-mode" onclick="openIncognito()">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16"></path><path d="M6 11l1.6-4.8A2 2 0 0 1 9.5 5h5a2 2 0 0 1 1.9 1.2L18 11"></path><circle cx="9" cy="14" r="1.5"></circle><circle cx="15" cy="14" r="1.5"></circle></svg>
+            <button type="button" class="pill-btn incognito" onclick="triggerIncognito()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
                 <span>Инкогнито</span>
             </button>
         </div>
-
-        <div class="shortcuts-wrap" id="shortcuts_wrap">
-            <div class="shortcuts-title">
-                <span>Ярлыки</span>
-            </div>
-            <div class="shortcuts-grid" id="shortcuts"></div>
-        </div>
-
-        <div class="news" id="news"></div>
     </div>
 
-    <div class="menu-overlay" id="menu_overlay"></div>
-    <div class="shortcut-menu" id="shortcut_menu">
-        <div class="menu-title" id="menu_title"></div>
-        <button class="menu-item" data-action="new-tab">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3h7v7"></path><path d="M21 3l-9 9"></path><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"></path></svg>
-            <span>Открыть в новой вкладке</span>
-        </button>
-        <button class="menu-item" data-action="new-group">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18"></path></svg>
-            <span>Открыть в группе</span>
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"></path></svg>
-        </button>
-        <div class="submenu" id="group_submenu">
-            <button data-group="new"><span class="dot"></span>Новая группа</button>
-            <button data-group="current"><span class="dot"></span>Текущая группа</button>
+    <!-- Shortcuts Section -->
+    <div class="shortcuts-wrap" id="shortcuts_container">
+        <div class="shortcuts-header">
+            <span>Ярлыки</span>
+            <button class="add-shortcut-btn" onclick="openAddShortcutModal()">+ Добавить</button>
         </div>
-        <button class="menu-item" data-action="incognito">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11h16"></path><path d="M6 11l1.6-4.8A2 2 0 0 1 9.5 5h5a2 2 0 0 1 1.9 1.2L18 11"></path><path d="M5 11l-1 4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2l-1-4"></path><circle cx="9" cy="14" r="1"></circle><circle cx="15" cy="14" r="1"></circle></svg>
-            <span>Открыть в инкогнито</span>
-        </button>
-        <button class="menu-item" data-action="new-window">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="12" height="12" rx="2"></rect><path d="M9 21h10a2 2 0 0 0 2-2V9"></path></svg>
-            <span>Открыть в новом окне</span>
-        </button>
-        <button class="menu-item" data-action="save-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-            <span>Сохранить данные по ссылке</span>
-        </button>
-        <button class="menu-item danger" data-action="delete">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"></path><path d="M9 7V4h6v3"></path></svg>
-            <span>Удалить</span>
-        </button>
-        <button class="menu-item" data-action="pin">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4h6l1 7 3 3v2H5v-2l3-3z"></path><path d="M12 16v5"></path></svg>
-            <span>Закрепить для быстрого доступа</span>
-        </button>
-    </div>
-
-    <div class="modal" id="add_modal">
-        <div class="modal-card">
-            <h2 id="modal_title">Добавить ярлык</h2>
-            <p class="modal-sub">Ярлык появится на этой странице.</p>
-            <label for="shortcut_name">Название</label>
-            <input id="shortcut_name" type="text" placeholder="Например, A-SPACE" autocomplete="off">
-            <label for="shortcut_url">Ссылка</label>
-            <input id="shortcut_url" type="url" placeholder="https://example.com" autocomplete="off" autocapitalize="off" spellcheck="false">
-            <div class="modal-actions">
-                <button id="modal_cancel" type="button">Отмена</button>
-                <button id="modal_save" class="primary" type="button">Готово</button>
-            </div>
+        <div class="shortcuts-grid" id="shortcuts_grid">
+            <!-- Rendered by JS -->
         </div>
     </div>
+</div>
 
-    <div class="toast" id="toast"></div>
+<!-- Weather City Selection Modal -->
+<div class="modal-overlay" id="weather_modal">
+    <div class="modal-box">
+        <div class="modal-title">Выбрать город</div>
+        <div class="input-group">
+            <label for="city_search">Название города</label>
+            <input type="text" id="city_search" placeholder="Москва, Санкт-Петербург...">
+        </div>
+        <button class="modal-btn confirm" style="width:100%;margin-bottom:12px;" onclick="searchCity()">Найти</button>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600;">Популярные города:</div>
+        <div class="popular-cities">
+            <div class="city-chip" onclick="selectCity('Москва', 55.7558, 37.6173)">Москва</div>
+            <div class="city-chip" onclick="selectCity('Санкт-Петербург', 59.9343, 30.3351)">СПб</div>
+            <div class="city-chip" onclick="selectCity('Новосибирск', 55.0084, 82.9357)">Новосибирск</div>
+            <div class="city-chip" onclick="selectCity('Екатеринбург', 56.8389, 60.6057)">Екатеринбург</div>
+            <div class="city-chip" onclick="selectCity('Казань', 55.8304, 49.0661)">Казань</div>
+        </div>
+        <div class="modal-actions">
+            <button class="modal-btn cancel" onclick="closeWeatherModal()">Отмена</button>
+        </div>
+    </div>
+</div>
 
-<script type="text/javascript">
-    var ENDPOINT = "${ENDPOINT}";
-    var BASE_URL = "${BASE_URL}";
-    var DEFAULT_SHORTCUT_URL = "${DEFAULT_SHORTCUT_URL}";
-    var SHORTCUTS_ENABLED = ${SHORTCUTS_ENABLED};
-    var MAX_SHORTCUTS = 10;
-    var STORAGE_KEY = "absolute_home_shortcuts_v1";
-    var DEFAULT_REMOVED_KEY = "absolute_home_default_removed_v1";
+<!-- Add Shortcut Modal -->
+<div class="modal-overlay" id="add_shortcut_modal">
+    <div class="modal-box">
+        <div class="modal-title">Добавить ярлык</div>
+        <div class="input-group">
+            <label for="shortcut_title">Название</label>
+            <input type="text" id="shortcut_title" placeholder="A-SPACE, Яндекс...">
+        </div>
+        <div class="input-group">
+            <label for="shortcut_url">URL адрес</label>
+            <input type="url" id="shortcut_url" placeholder="https://example.com">
+        </div>
+        <div class="modal-actions">
+            <button class="modal-btn cancel" onclick="closeAddShortcutModal()">Отмена</button>
+            <button class="modal-btn confirm" onclick="saveNewShortcut()">Добавить</button>
+        </div>
+    </div>
+</div>
 
-    var COLORS = ["#1a73e8", "#d93025", "#188038", "#f29900", "#9334e6", "#00838f"];
-    var activeShortcut = null;
-    var longPressTimer = null;
-    var longPressTriggered = false;
+<script>
+    const baseUrl = "${BASE_URL}";
+    const defaultShortcutUrl = "${DEFAULT_SHORTCUT_URL}";
+    const shortcutsEnabled = ${SHORTCUTS_ENABLED};
 
-    function search() {
-        var input = document.getElementById("search_input");
-        var query = input.value.trim();
-        if (query !== "") {
-            window.location.href = BASE_URL + encodeURIComponent(query).replace(/%20/g, "+");
-            input.value = "";
+    let shortcuts = [
+        { id: 'aspace', name: 'A-SPACE', url: defaultShortcutUrl, pinned: true }
+    ];
+
+    try {
+        const saved = localStorage.getItem('absolute_shortcuts');
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) shortcuts = parsed;
         }
-        return false;
-    }
-
-    function openAiMode() {
-        var input = document.getElementById("search_input");
-        var query = input ? input.value.trim() : "";
-        var baseUrl = "https://www.google.com/search?sourceid=chrome&ie=UTF-8&udm=50";
-        if (query !== "") {
-            baseUrl += "&q=" + encodeURIComponent(query).replace(/%20/g, "+");
-        }
-        window.location.href = baseUrl;
-    }
-
-    function openIncognito() {
-        var input = document.getElementById("search_input");
-        var query = input ? input.value.trim() : "";
-        if (query !== "") {
-            window.location.href = "absolute:incognito?q=" + encodeURIComponent(query);
-        } else {
-            window.location.href = "absolute:incognito";
-        }
-    }
-
-    document.getElementById("search_bar").addEventListener("submit", function (e) {
-        e.preventDefault();
-        search();
-    });
-
-    function normalizeUrl(value) {
-        var url = (value || "").trim();
-        if (url === "") return "";
-        if (/^(https?|file|data|about|absolute):/i.test(url)) return url;
-        if (url.indexOf("//") === 0) return "https:" + url;
-        return "https://" + url;
-    }
-
-    function hostOf(url) {
-        try {
-            var cleaned = url.replace(/^[a-z]+:\/\//i, "");
-            return cleaned.split("/")[0].split("?")[0].split("#")[0];
-        } catch (e) {
-            return "";
-        }
-    }
-
-    function hostColor(url) {
-        var host = hostOf(url);
-        var sum = 0;
-        for (var i = 0; i < host.length; i++) sum += host.charCodeAt(i);
-        return COLORS[sum % COLORS.length];
-    }
-
-    function faviconFor(url) {
-        var host = hostOf(url);
-        if (!host || /^file:/i.test(url)) return "";
-        return "https://www.google.com/s2/favicons?sz=64&domain=" + encodeURIComponent(host);
-    }
-
-    function defaultShortcut() {
-        return {
-            id: "default",
-            name: "A-SPACE",
-            url: DEFAULT_SHORTCUT_URL,
-            pinned: true,
-            isDefault: true
-        };
-    }
-
-    function loadShortcuts() {
-        var raw = null;
-        try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { raw = null; }
-        var list = [];
-        if (raw) {
-            try {
-                var parsed = JSON.parse(raw);
-                if (Array.isArray(parsed)) list = parsed;
-            } catch (e) { list = []; }
-        }
-        var defaultRemoved = false;
-        try { defaultRemoved = localStorage.getItem(DEFAULT_REMOVED_KEY) === "1"; } catch (e) {}
-        var hasDefault = list.some(function (s) { return s && s.isDefault; });
-        if (!defaultRemoved && !hasDefault) {
-            list.unshift(defaultShortcut());
-        }
-        return list.filter(function (s) { return s && s.name && s.url; }).slice(0, MAX_SHORTCUTS);
-    }
-
-    function saveShortcuts(list) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
-    }
-
-    function iconHtml(shortcut) {
-        var letter = (shortcut.name || "?").trim().charAt(0).toUpperCase() || "?";
-        var color = hostColor(shortcut.url);
-        var fallback = '<span class="letter" style="background:' + color + '">' + letter + '</span>';
-        if (shortcut.isDefault) {
-            fallback = '<span class="letter" style="background:linear-gradient(135deg,#0b1f3a,#2454a6)">A</span>';
-        }
-        var favicon = faviconFor(shortcut.url);
-        var img = favicon
-            ? '<img src="' + favicon + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">'
-            : '';
-        var inner = img + '<span class="letter" style="display:' + (favicon ? 'none' : 'flex') + ';background:' + color + '">' + letter + '</span>';
-        if (shortcut.isDefault) {
-            inner = img + '<span class="letter" style="display:' + (favicon ? 'none' : 'flex') + ';background:linear-gradient(135deg,#0b1f3a,#2454a6)">A</span>';
-        }
-        var pin = shortcut.pinned
-            ? '<span class="pin-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2l8 8-3 1-5 5-1 6-3-7-5-5 6-1 5-5z"/></svg></span>'
-            : '';
-        return inner + pin;
-    }
+    } catch(e) {}
 
     function renderShortcuts() {
-        var grid = document.getElementById("shortcuts");
-        var wrap = document.getElementById("shortcuts_wrap");
-        if (!SHORTCUTS_ENABLED) {
-            wrap.style.display = "none";
+        if (!shortcutsEnabled) {
+            document.getElementById('shortcuts_container').style.display = 'none';
             return;
         }
-        wrap.style.display = "block";
-        var shortcuts = loadShortcuts().slice().sort(function (a, b) {
-            if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
-            return 0;
+        const grid = document.getElementById('shortcuts_grid');
+        grid.innerHTML = '';
+        shortcuts.slice(0, 10).forEach(sc => {
+            const item = document.createElement('div');
+            item.className = 'shortcut-item';
+            item.onclick = () => { location.href = sc.url; };
+
+            let iconLetter = (sc.name || '?')[0].toUpperCase();
+            let domain = sc.url.replace(/^https?:\/\//i, '').split('/')[0];
+
+            item.innerHTML = `
+                <div class="shortcut-icon">
+                    ${sc.url.includes('absolute-space') ? '🚀' : `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" onerror="this.outerHTML='${iconLetter}'">`}
+                    ${sc.pinned ? '<div class="shortcut-pin">★</div>' : ''}
+                </div>
+                <div class="shortcut-label">${sc.name}</div>
+            `;
+            grid.appendChild(item);
         });
-        var html = "";
-        shortcuts.forEach(function (s) {
-            html += '<button class="shortcut" data-id="' + escapeAttr(s.id) + '">' +
-                '<span class="shortcut-icon">' + iconHtml(s) + '</span>' +
-                '<span class="shortcut-label">' + escapeHtml(s.name) + '</span>' +
-                '</button>';
-        });
-        if (shortcuts.length < MAX_SHORTCUTS) {
-            html += '<button class="shortcut add" id="add_shortcut">' +
-                '<span class="shortcut-icon">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>' +
-                '</span><span class="shortcut-label">Добавить</span></button>';
-        }
-        grid.innerHTML = html;
-
-        Array.prototype.forEach.call(grid.querySelectorAll(".shortcut[data-id]"), function (tile) {
-            bindShortcut(tile);
-        });
-        var add = document.getElementById("add_shortcut");
-        if (add) {
-            add.addEventListener("click", function () { openAddDialog(); });
-        }
     }
 
-    function escapeHtml(text) {
-        return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(text) {
-        return escapeHtml(text).replace(/'/g, "&#39;");
-    }
-
-    function findShortcut(id) {
-        return loadShortcuts().filter(function (s) { return s.id === id; })[0] || null;
-    }
-
-    function openUrl(shortcut, target, features) {
-        if (!shortcut) return;
-        try {
-            if (target === "_blank" || features) {
-                var win = window.open(shortcut.url, target || "_blank", features || "noopener");
-                if (!win) window.location.href = shortcut.url;
-            } else {
-                window.location.href = shortcut.url;
-            }
-        } catch (e) {
-            window.location.href = shortcut.url;
+    function doSearch() {
+        const input = document.getElementById('search_input');
+        const q = input.value.trim();
+        if (!q) return;
+        if (/^https?:\/\//i.test(q) || (q.includes('.') && !q.includes(' '))) {
+            location.href = /^https?:\/\//i.test(q) ? q : 'https://' + q;
+        } else {
+            location.href = baseUrl + encodeURIComponent(q);
         }
     }
 
-    function bindShortcut(tile) {
-        var id = tile.getAttribute("data-id");
-
-        tile.addEventListener("click", function (e) {
-            if (longPressTriggered) {
-                longPressTriggered = false;
-                e.preventDefault();
-                return;
-            }
-            if (menuOpen()) return;
-            var shortcut = findShortcut(id);
-            openUrl(shortcut, "_self");
-        });
-
-        tile.addEventListener("contextmenu", function (e) {
-            e.preventDefault();
-            openMenu(id, e.clientX, e.clientY);
-        });
-
-        tile.addEventListener("touchstart", function (e) {
-            var touch = e.touches[0];
-            longPressTriggered = false;
-            clearTimeout(longPressTimer);
-            longPressTimer = setTimeout(function () {
-                longPressTriggered = true;
-                if (navigator.vibrate) navigator.vibrate(12);
-                openMenu(id, touch.clientX, touch.clientY);
-            }, 460);
-        }, { passive: true });
-
-        var cancel = function () { clearTimeout(longPressTimer); };
-        tile.addEventListener("touchend", cancel);
-        tile.addEventListener("touchcancel", cancel);
-        tile.addEventListener("touchmove", cancel);
-    }
-
-    function menuOpen() {
-        return document.getElementById("shortcut_menu").classList.contains("show");
-    }
-
-    function openMenu(id, x, y) {
-        activeShortcut = findShortcut(id);
-        if (!activeShortcut) return;
-        var menu = document.getElementById("shortcut_menu");
-        var overlay = document.getElementById("menu_overlay");
-        document.getElementById("menu_title").innerHTML =
-            '<span class="menu-favicon">' + iconHtml(activeShortcut) + '</span>' +
-            '<span class="menu-name">' + escapeHtml(activeShortcut.name) + '</span>';
-        document.getElementById("group_submenu").classList.remove("show");
-        var pinItem = menu.querySelector('[data-action="pin"]');
-        pinItem.style.display = activeShortcut.pinned ? "none" : "flex";
-
-        overlay.classList.add("show");
-        menu.classList.add("show");
-
-        var rect = menu.getBoundingClientRect();
-        var left = Math.min(Math.max(12, x - rect.width / 2), window.innerWidth - rect.width - 12);
-        var top = y + 10;
-        if (top + rect.height > window.innerHeight - 12) {
-            top = Math.max(12, y - rect.height - 10);
-        }
-        menu.style.left = left + "px";
-        menu.style.top = top + "px";
-    }
-
-    function closeMenu() {
-        document.getElementById("shortcut_menu").classList.remove("show");
-        document.getElementById("menu_overlay").classList.remove("show");
-        document.getElementById("group_submenu").classList.remove("show");
-        activeShortcut = null;
-    }
-
-    document.getElementById("menu_overlay").addEventListener("click", closeMenu);
-
-    Array.prototype.forEach.call(document.querySelectorAll("#shortcut_menu .menu-item"), function (item) {
-        item.addEventListener("click", function (e) {
-            e.stopPropagation();
-            var action = item.getAttribute("data-action");
-            if (action === "new-group") {
-                document.getElementById("group_submenu").classList.toggle("show");
-                return;
-            }
-            handleMenuAction(action);
-        });
-    });
-
-    Array.prototype.forEach.call(document.querySelectorAll("#group_submenu button"), function (item) {
-        item.addEventListener("click", function (e) {
-            e.stopPropagation();
-            handleMenuAction("group");
-        });
-    });
-
-    function handleMenuAction(action) {
-        var shortcut = activeShortcut;
-        if (!shortcut) return;
-        if (action === "new-tab" || action === "group") {
-            openUrl(shortcut, "_blank");
-        } else if (action === "incognito") {
-            openUrl(shortcut, "_blank");
-            showToast("Открыто в новой вкладке");
-        } else if (action === "new-window") {
-            openUrl(shortcut, "_blank", "noopener,width=900,height=700");
-        } else if (action === "save-link") {
-            saveLink(shortcut);
-        } else if (action === "delete") {
-            deleteShortcut(shortcut);
-        } else if (action === "pin") {
-            pinShortcut(shortcut);
-        }
-        closeMenu();
-    }
-
-    function saveLink(shortcut) {
-        try {
-            var a = document.createElement("a");
-            a.href = shortcut.url;
-            a.download = shortcut.name;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            showToast("Ссылка сохраняется");
-        } catch (e) {
-            showToast("Не удалось сохранить ссылку");
+    function triggerAiMode() {
+        const q = document.getElementById('search_input').value.trim();
+        if (window.absoluteJS && typeof window.absoluteJS.openAiMode === 'function') {
+            window.absoluteJS.openAiMode(q);
+        } else {
+            location.href = 'absolute:ai?q=' + encodeURIComponent(q);
         }
     }
 
-    function deleteShortcut(shortcut) {
-        var list = loadShortcuts().filter(function (s) { return s.id !== shortcut.id; });
-        if (shortcut.isDefault) {
-            try { localStorage.setItem(DEFAULT_REMOVED_KEY, "1"); } catch (e) {}
+    function triggerIncognito() {
+        const q = document.getElementById('search_input').value.trim();
+        if (window.absoluteJS && typeof window.absoluteJS.openIncognito === 'function') {
+            window.absoluteJS.openIncognito(q);
+        } else {
+            location.href = 'about:incognito';
         }
-        saveShortcuts(list);
-        renderShortcuts();
-        showToast("Ярлык удалён");
     }
 
-    function pinShortcut(shortcut) {
-        var list = loadShortcuts().map(function (s) {
-            if (s.id === shortcut.id) {
-                s.pinned = true;
-            } else {
-                s.pinned = false;
-            }
-            return s;
-        });
-        saveShortcuts(list);
-        renderShortcuts();
-        showToast("Закреплено");
-    }
-
-    function openAddDialog() {
-        var modal = document.getElementById("add_modal");
-        document.getElementById("modal_title").textContent = "Добавить ярлык";
-        document.getElementById("shortcut_name").value = "";
-        document.getElementById("shortcut_url").value = "";
-        modal.classList.add("show");
-        setTimeout(function () { document.getElementById("shortcut_name").focus(); }, 120);
-    }
-
-    function closeAddDialog() {
-        document.getElementById("add_modal").classList.remove("show");
-    }
-
-    document.getElementById("modal_cancel").addEventListener("click", closeAddDialog);
-    document.getElementById("add_modal").addEventListener("click", function (e) {
-        if (e.target === this) closeAddDialog();
-    });
-
-    document.getElementById("modal_save").addEventListener("click", function () {
-        var name = document.getElementById("shortcut_name").value.trim();
-        var url = normalizeUrl(document.getElementById("shortcut_url").value);
-        if (url === "" || name === "") {
-            showToast("Заполните название и ссылку");
+    function startVoiceSearch() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            alert('Голосовой поиск не поддерживается на этом устройстве');
             return;
         }
-        var list = loadShortcuts();
-        if (list.length >= MAX_SHORTCUTS) {
-            showToast("Можно добавить не больше 10 ярлыков");
-            return;
-        }
-        list.push({
-            id: "s" + Date.now() + Math.floor(Math.random() * 1000),
-            name: name,
-            url: url,
-            pinned: false,
-            isDefault: false
-        });
-        saveShortcuts(list);
-        closeAddDialog();
-        renderShortcuts();
-    });
-
-    var toastTimer = null;
-    function showToast(text) {
-        var toast = document.getElementById("toast");
-        toast.textContent = text;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 1800);
-    }
-
-    function loadNews() {
-        if (!ENDPOINT) return;
-        var news = document.getElementById("news");
-        var req = new XMLHttpRequest();
-        req.overrideMimeType("application/json");
-        req.open("GET", ENDPOINT, true);
-        req.onload = function () {
-            try {
-                var json = JSON.parse(req.responseText);
-                var articles = json.articles || [];
-                if (!articles.length) return;
-                var html = "";
-                articles.slice(0, 6).forEach(function (article) {
-                    html += '<div class="news-card" onclick="window.location.href=\'' + escapeAttr(article.url) + '\'">';
-                    if (article.urlToImage) {
-                        html += '<img src="' + escapeAttr(article.urlToImage) + '" onerror="this.style.display=\'none\'">';
-                    }
-                    html += '<div class="news-body"><h2>' + escapeHtml(article.title || "") + '</h2>' +
-                        '<p>' + escapeHtml((article.source && article.source.name) || "") + '</p></div></div>';
-                });
-                news.innerHTML = html;
-                news.classList.add("visible");
-            } catch (e) {}
+        const rec = new SpeechRecognition();
+        rec.lang = 'ru-RU';
+        rec.onresult = (e) => {
+            const transcript = e.results[0][0].transcript;
+            document.getElementById('search_input').value = transcript;
+            doSearch();
         };
-        req.send(null);
+        rec.start();
+    }
+
+    // Weather widget logic
+    async function loadWeather(lat = 55.7558, lon = 37.6173, city = 'Москва') {
+        try {
+            document.getElementById('weather_city').innerText = city;
+            const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data && data.current_weather) {
+                const temp = Math.round(data.current_weather.temperature);
+                document.getElementById('weather_temp').innerText = (temp > 0 ? '+' : '') + temp + '°C';
+                const code = data.current_weather.weathercode;
+                let icon = '🌤️';
+                if (code === 0) icon = '☀️';
+                else if (code >= 1 && code <= 3) icon = '⛅';
+                else if (code >= 51 && code <= 67) icon = '🌧️';
+                else if (code >= 71 && code <= 77) icon = '🌨️';
+                else if (code >= 95) icon = '🌩️';
+                document.getElementById('weather_icon').innerText = icon;
+            }
+        } catch(e) {}
+    }
+
+    function openWeatherModal() { document.getElementById('weather_modal').classList.add('show'); }
+    function closeWeatherModal() { document.getElementById('weather_modal').classList.remove('show'); }
+    function selectCity(city, lat, lon) {
+        loadWeather(lat, lon, city);
+        closeWeatherModal();
+    }
+
+    async function searchCity() {
+        const query = document.getElementById('city_search').value.trim();
+        if (!query) return;
+        try {
+            const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=ru`);
+            const data = await res.json();
+            if (data && data.results && data.results.length > 0) {
+                const item = data.results[0];
+                selectCity(item.name, item.latitude, item.longitude);
+            } else {
+                alert('Город не найден');
+            }
+        } catch(e) { alert('Ошибка поиска'); }
+    }
+
+    function openAddShortcutModal() { document.getElementById('add_shortcut_modal').classList.add('show'); }
+    function closeAddShortcutModal() { document.getElementById('add_shortcut_modal').classList.remove('show'); }
+    function saveNewShortcut() {
+        const name = document.getElementById('shortcut_title').value.trim();
+        let url = document.getElementById('shortcut_url').value.trim();
+        if (!name || !url) return;
+        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+        shortcuts.push({ id: 'custom_' + Date.now(), name, url, pinned: false });
+        try { localStorage.setItem('absolute_shortcuts', JSON.stringify(shortcuts)); } catch(e) {}
+        renderShortcuts();
+        closeAddShortcutModal();
     }
 
     renderShortcuts();
-    loadNews();
+    loadWeather();
 </script>
 </body>
 </html>

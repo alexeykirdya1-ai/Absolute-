@@ -487,6 +487,24 @@ class AbsoluteWebClient(
                 return GeckoResult.deny()
             }
 
+            if (url.startsWith("absolute:ai")) {
+                val uri = Uri.parse(url)
+                val query = if (uri.isHierarchical) uri.getQueryParameter("q") ?: "" else ""
+                activity.runOnUiThread {
+                    val activeTab = uiController.getTabModel().currentTab
+                    val title = activeTab?.title ?: ""
+                    val currentUrl = activeTab?.url ?: ""
+                    com.absolute.browser.ai.AbsolyAiDialog(
+                        activity = activity,
+                        initialQuery = query,
+                        pageTitle = title,
+                        pageUrl = currentUrl,
+                        pageText = ""
+                    ).show()
+                }
+                return GeckoResult.deny()
+            }
+
             // Actions embedded in our own error pages. Handle them before clearing the error-page
             // state: GeckoView may report the action URL through the normal navigation callbacks
             // too.

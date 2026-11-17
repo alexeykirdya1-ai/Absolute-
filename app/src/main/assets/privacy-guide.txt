@@ -1,0 +1,19 @@
+Absolute Browser — Privacy & Security Guide
+=============================================
+
+1. Strict Incognito Isolation
+   Private tabs never persist to localStorage, history, or recently closed tabs.
+   Use "Burn private session" in the toolbar menu to wipe all open private tabs instantly.
+
+2. Built-in Privacy Proxy & Iframe Unblocker
+   External sites are loaded through /api/proxy, which strips tracking scripts, hides
+   intrusive cookie consent banners, removes X-Frame-Options blocks, and honors your
+   Do Not Track (DNT) and Save-Data preferences.
+
+3. ClearURLs Tracking Parameter Stripping
+   Tracking parameters (utm_*, fbclid, gclid, yclid, ysclid, igshid, etc.) are
+   automatically removed from visited and copied URLs.
+
+4. Per-Site Permissions & Shield
+   Click the lock icon in the address bar to view HTTPS status, session privacy stats,
+   and toggle JavaScript, AdBlock, HTTPS-Only, Camera, Microphone, Location, and Notifications.

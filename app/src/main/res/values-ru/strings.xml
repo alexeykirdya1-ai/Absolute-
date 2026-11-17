@@ -2,6 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_desc">Бесплатный веб-браузер с открытым исходным кодом, блокирующий рекламу и трекеры</string>
     <string name="action_new_tab">Новая вкладка</string>
+    <string name="ai_mode">Absoly AI</string>
     <string name="action_share">Поделиться</string>
     <string name="action_print">Печать</string>
     <string name="action_history">История</string>
